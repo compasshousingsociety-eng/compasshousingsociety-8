@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Compass Real Estate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Lato',sans-serif;}
+        :root{--primary-blue:#254B86;--primary-dark:#1C1C1B;--primary-light:#F2F2F2;}
+        body{background-color:#ffffff;color:var(--primary-dark);line-height:1.6;min-height:100vh;display:flex;flex-direction:column;transition:background-color 0.5s,color 0.5s;overflow-x:hidden;}
+        body.dark-theme{background-color:var(--primary-dark);color:var(--primary-light);}
+        body.menu-open{overflow:hidden;}
+        body::before{content:"";position:fixed;top:0;left:0;width:100%;height:100%;background-image:url("Images/transparent-logo.jpeg");background-repeat:no-repeat;background-position:center;background-size:570px auto;opacity:0.06;pointer-events:none;z-index:-1;}
+        .container{max-width:1200px;margin:0 auto;padding:0 20px;}
+        
+        nav{background-color:var(--primary-light);padding:18px 0;position:sticky;top:0;z-index:100;transition:background-color 0.5s;}
+        body.dark-theme nav{background-color:var(--primary-dark);box-shadow:0 4px 12px rgba(242,242,242,0.1);}
+        .nav-container{display:flex;justify-content:space-between;align-items:center;position:relative;}
+        .logo-container{display:flex;align-items:center;gap:15px;}
+        .logo-icon{width:50px;height:50px;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;background-color:#ffffff;border:3px solid var(--primary-blue);padding:2px;flex-shrink:0;}
+        body.dark-theme .logo-icon{background-color:#ffffff;border:3px solid var(--primary-blue);}
+        .logo-icon img{width:100%;height:100%;object-fit:contain;border-radius:4px;}
+        .logo-text{font-size:24px;font-weight:700;color:var(--primary-blue);white-space:nowrap;}
+        body.dark-theme .logo-text{color:#ffffff;}
+        main{flex:1;}
+        .section-padding{padding:80px 0;}
+        
+        .section-title{text-align:center;margin-bottom:60px;}
+        .section-title h2{font-size:36px;color:var(--primary-dark);font-weight:700;position:relative;display:inline-block;padding-bottom:15px;}
+        body.dark-theme .section-title h2{color:var(--primary-light);}
+        .section-title p{color:var(--primary-dark);font-size:18px;max-width:700px;margin:20px auto 0;}
+        body.dark-theme .section-title p{color:var(--primary-light);}
+        
+        .about-hero{position:relative;padding:120px 0 80px;overflow:hidden;}
+        .about-hero-bg{position:absolute;top:0;left:0;width:100%;height:100%;background:url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');background-size:cover;background-position:center;z-index:-1;}
+        .about-hero-content{max-width:800px;text-align:center;margin:0 auto;position:relative;z-index:2;}
+        .about-hero-content h1{font-size:3.5rem;color:#ffffff;margin-bottom:20px;font-weight:700;line-height:1.2;}
+        .about-hero-content h1 span{color:var(--primary-blue);}
+        .about-hero-content p{font-size:1.25rem;color:#ffffff;margin-bottom:30px;opacity:0.9;max-width:700px;margin-left:auto;margin-right:auto;}
+        
+        .story-section{padding:100px 0;}
+        .story-container{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+        .story-image{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 20px 40px rgba(28,28,27,0.15);}
+        .story-image img{width:100%;height:500px;object-fit:cover;transition:transform 0.5s ease;}
+        .story-image:hover img{transform:scale(1.05);}
+        .years-badge{position:absolute;bottom:20px;right:20px;background:var(--primary-blue);color:#ffffff;padding:15px 25px;border-radius:8px;font-size:1.5rem;font-weight:700;box-shadow:0 10px 20px rgba(37,75,134,0.3);}
+        .story-content h2{font-size:2.5rem;color:var(--primary-dark);margin-bottom:25px;font-weight:700;}
+        body.dark-theme .story-content h2{color:var(--primary-light);}
+        .story-content p{font-size:1.125rem;color:var(--primary-dark);margin-bottom:25px;line-height:1.8;}
+        body.dark-theme .story-content p{color:var(--primary-light);}
+        .story-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;}
+        .story-stat{text-align:center;padding:25px 15px;background:var(--primary-light);border-radius:12px;transition:all 0.3s ease;}
+        body.dark-theme .story-stat{background:rgba(242,242,242,0.1);}
+        .story-stat:hover{transform:translateY(-10px);box-shadow:0 15px 30px rgba(37,75,134,0.15);}
+        .story-stat-number{font-size:2.5rem;font-weight:700;color:var(--primary-blue);display:block;}
+        .story-stat-label{font-size:1rem;color:var(--primary-dark);margin-top:8px;}
+        body.dark-theme .story-stat-label{color:var(--primary-light);}
+        
+        .mission-vision{padding:100px 0;}
+        body.dark-theme .mission-vision{background:rgba(242,242,242,0.05);}
+        .mission-container{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+        .mission-box,.vision-box{background:#ffffff;padding:50px 40px;border-radius:12px;box-shadow:0 15px 35px rgba(28,28,27,0.1);position:relative;overflow:hidden;}
+        body.dark-theme .mission-box,body.dark-theme .vision-box{background:var(--primary-dark);}
+        .mission-box::before,.vision-box::before{content:'';position:absolute;top:0;left:0;width:6px;height:100%;background:var(--primary-blue);}
+        .mission-icon,.vision-icon{font-size:3rem;color:var(--primary-blue);margin-bottom:25px;}
+        .mission-box h3,.vision-box h3{font-size:1.875rem;color:var(--primary-dark);margin-bottom:20px;font-weight:700;}
+        body.dark-theme .mission-box h3,body.dark-theme .vision-box h3{color:var(--primary-light);}
+        
+        .team-section{padding:100px 0;}
+        .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;margin-top:40px;}
+        .team-card{background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(28,28,27,0.1);transition:all 0.3s ease;position:relative;}
+        body.dark-theme .team-card{background:var(--primary-dark);}
+        .team-card:hover{transform:translateY(-15px);box-shadow:0 20px 40px rgba(37,75,134,0.2);}
+        .team-image{height:350px;overflow:hidden;}
+        .team-image img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;}
+        .team-card:hover .team-image img{transform:scale(1.1);}
+        .team-content{padding:30px;text-align:center;}
+        .team-content h3{font-size:1.5rem;color:var(--primary-dark);margin-bottom:5px;}
+        body.dark-theme .team-content h3{color:var(--primary-light);}
+        .team-position{color:var(--primary-blue);font-weight:600;margin-bottom:15px;display:block;}
+        .team-social{display:flex;justify-content:center;gap:15px;margin-top:20px;}
+        .team-social a{width:40px;height:40px;border-radius:50%;background:var(--primary-light);color:var(--primary-dark);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:all 0.3s ease;}
+        body.dark-theme .team-social a{background:rgba(242,242,242,0.1);color:var(--primary-light);}
+        .team-social a:hover{background:var(--primary-blue);color:#ffffff;transform:translateY(-5px);}
+        
+        .values-section{padding:100px 0;}
+        body.dark-theme .values-section{background:rgba(242,242,242,0.05);}
+        .values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;margin-top:40px;}
+        .value-card{background:#ffffff;padding:40px 30px;border-radius:12px;text-align:center;transition:all 0.3s ease;position:relative;overflow:hidden;}
+        body.dark-theme .value-card{background:var(--primary-dark);}
+        .value-card:hover{transform:translateY(-10px);box-shadow:0 15px 35px rgba(37,75,134,0.15);}
+        .value-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:5px;background:var(--primary-blue);}
+        .value-icon{width:70px;height:70px;background:var(--primary-blue);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 25px;color:#ffffff;font-size:1.75rem;}
+        .value-card h3{font-size:1.5rem;color:var(--primary-dark);margin-bottom:15px;}
+        body.dark-theme .value-card h3{color:var(--primary-light);}
+        
+        .cta-section{padding:100px 0;text-align:center;background:linear-gradient(135deg,var(--primary-blue),#1a3a6a);}
+        .cta-content{max-width:700px;margin:0 auto;}
+        .cta-content h2{font-size:2.5rem;color:#ffffff;margin-bottom:20px;}
+        .cta-content p{color:rgba(255,255,255,0.9);font-size:1.125rem;margin-bottom:30px;}
+        .cta-buttons{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;}
+        .cta-btn-primary,.cta-btn-secondary{padding:15px 40px;border-radius:8px;font-size:1.125rem;font-weight:600;text-decoration:none;transition:all 0.3s ease;}
+        .cta-btn-primary{background:#ffffff;color:var(--primary-blue);}
+        .cta-btn-primary:hover{background:var(--primary-dark);color:#ffffff;transform:translateY(-5px);}
+        .cta-btn-secondary{background:transparent;color:#ffffff;border:2px solid #ffffff;}
+        .cta-btn-secondary:hover{background:#ffffff;color:var(--primary-blue);transform:translateY(-5px);}
+        
+        .nav-links{display:flex;list-style:none;align-items:center;position:relative;}
+        .nav-links li{margin-left:20px;position:relative;}
+        .nav-links a{color:var(--primary-dark);text-decoration:none;font-weight:500;font-size:16px;padding:8px 0;transition:all 0.3s ease;display:flex;align-items:center;}
+        body.dark-theme .nav-links a{color:var(--primary-light);}
+        .nav-links a:hover{color:var(--primary-blue);}
+        body.dark-theme .nav-links a:hover{color:var(--primary-blue);}
+        .nav-links a.active{color:var(--primary-blue);font-weight:600;}
+        body.dark-theme .nav-links a.active{color:var(--primary-blue);}
+        .register-btn a{background-color:var(--primary-blue);color:#ffffff;padding:10px 24px;border-radius:8px;font-weight:600;transition:all 0.3s ease;box-shadow:0 4px 8px rgba(28,28,27,0.1);border:2px solid var(--primary-blue);text-decoration:none;display:inline-block;}
+        body.dark-theme .register-btn a{background-color:var(--primary-blue);color:#ffffff;}
+        .register-btn a:hover{background-color:var(--primary-dark);color:#ffffff;transform:translateY(-2px);box-shadow:0 6px 12px rgba(28,28,27,0.2);border-color:var(--primary-dark);}
+        body.dark-theme .register-btn a:hover{background-color:#ffffff;color:var(--primary-blue);}
+        
+        .dropdown{position:relative;}
+        .dropdown-content{display:none;position:absolute;top:100%;left:0;background-color:var(--primary-light);min-width:220px;box-shadow:0 8px 16px rgba(28,28,27,0.15);z-index:10;border-radius:8px;overflow:hidden;margin-top:5px;animation:fadeIn 0.3s ease;}
+        body.dark-theme .dropdown-content{background-color:var(--primary-dark);}
+        .dropdown.active .dropdown-content{display:block;}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+        .dropdown-content li{margin:0;width:100%;}
+        .dropdown-content a{color:var(--primary-dark);padding:12px 20px;text-decoration:none;display:block;transition:all 0.3s;border-bottom:1px solid rgba(28,28,27,0.1);}
+        body.dark-theme .dropdown-content a{color:var(--primary-light);border-bottom:1px solid rgba(242,242,242,0.1);}
+        .dropdown-content a:hover{background-color:rgba(37,75,134,0.1);padding-left:25px;color:var(--primary-blue);}
+        body.dark-theme .dropdown-content a:hover{background-color:rgba(37,75,134,0.2);color:var(--primary-blue);}
+        .dropdown-content li:last-child a{border-bottom:none;}
+        .dropdown-arrow{margin-left:6px;font-size:12px;transition:transform 0.3s;}
+        .dropdown.active .dropdown-arrow{transform:rotate(180deg);}
+        .theme-toggle-container{margin-left:20px;}
+        
+        .theme-toggle-wrapper{position:relative;width:60px;height:30px;}
+        .theme-toggle-checkbox{opacity:0;width:0;height:0;position:absolute;}
+        .theme-toggle-slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background-color:var(--primary-blue);transition:.4s;border-radius:34px;display:flex;align-items:center;padding:0 5px;border:2px solid var(--primary-blue);}
+        .theme-toggle-slider:before{position:absolute;content:"";height:22px;width:22px;left:2px;bottom:2px;background-color:white;transition:.4s;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+        .theme-toggle-checkbox:checked+.theme-toggle-slider{background-color:var(--primary-blue);}
+        .theme-toggle-checkbox:checked+.theme-toggle-slider:before{transform:translateX(28px);content:"☀️";font-size:12px;line-height:22px;}
+        .theme-toggle-slider:before{content:"🌙";font-size:12px;line-height:22px;}
+        .theme-toggle-label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--primary-dark);cursor:pointer;}
+        body.dark-theme .theme-toggle-label{color:var(--primary-light);}
+        
+        .mobile-toggle{display:none;background:none;border:none;color:var(--primary-dark);font-size:24px;cursor:pointer;padding:5px;margin-left:15px;z-index:101;}
+        body.dark-theme .mobile-toggle{color:var(--primary-light);}
+        
+        .mobile-nav-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background-color:rgba(28,28,27,0.5);z-index:998;opacity:0;transition:opacity 0.3s ease;}
+        .mobile-nav-overlay.active{display:block;opacity:1;}
+        .mobile-nav-menu{position:fixed;top:0;right:-300px;width:300px;height:70vh;background-color:var(--primary-light);z-index:999;transition:right 0.3s ease;overflow-y:auto;padding-top:60px;box-shadow:-5px 0 15px rgba(28,28,27,0.3);border-bottom-left-radius:15px;top:80px;height:auto;max-height:calc(100vh - 80px);}
+        body.dark-theme .mobile-nav-menu{background-color:var(--primary-dark);}
+        .mobile-nav-menu.active{right:0;}
+        .mobile-nav-menu .nav-links{display:flex;flex-direction:column;padding:20px;width:100%;}
+        .mobile-nav-menu .nav-links li{margin:0;width:100%;border-bottom:1px solid rgba(28,28,27,0.1);}
+        body.dark-theme .mobile-nav-menu .nav-links li{border-bottom:1px solid rgba(242,242,242,0.1);}
+        .mobile-nav-menu .nav-links li:last-child{border-bottom:none;}
+        .mobile-nav-menu .nav-links a{color:var(--primary-dark);padding:15px 0;font-size:16px;justify-content:space-between;width:100%;}
+        body.dark-theme .mobile-nav-menu .nav-links a{color:var(--primary-light);}
+        .mobile-nav-menu .dropdown-content{position:static;display:none;background-color:rgba(37,75,134,0.1);margin:10px 0 0 0;box-shadow:none;border-radius:8px;animation:none;transition:all 0.3s ease;}
+        body.dark-theme .mobile-nav-menu .dropdown-content{background-color:rgba(37,75,134,0.2);}
+        .mobile-nav-menu .dropdown.active .dropdown-content{display:block;}
+        .mobile-nav-menu .dropdown-content a{padding:12px 15px;color:var(--primary-dark);border-bottom:1px solid rgba(28,28,27,0.05);font-size:14px;}
+        body.dark-theme .mobile-nav-menu .dropdown-content a{color:var(--primary-light);border-bottom:1px solid rgba(242,242,242,0.05);}
+        .mobile-nav-menu .dropdown-content a:hover{background-color:rgba(37,75,134,0.2);padding-left:20px;}
+        body.dark-theme .mobile-nav-menu .dropdown-content a:hover{background-color:rgba(37,75,134,0.3);}
+        .mobile-register-btn{width:100%;margin-top:20px;}
+        .mobile-register-btn a{background-color:var(--primary-blue);color:#ffffff;padding:12px 20px;border-radius:8px;font-weight:600;text-decoration:none;display:block;text-align:center;width:100%;transition:all 0.3s ease;border:2px solid var(--primary-blue);}
+        .mobile-register-btn a:hover{background-color:var(--primary-dark);color:#ffffff;transform:translateY(-2px);box-shadow:0 4px 12px rgba(28,28,27,0.2);border-color:var(--primary-dark);}
+        body.dark-theme .mobile-register-btn a:hover{background-color:#ffffff;color:var(--primary-blue);}
+        .mobile-nav-menu .theme-toggle-container{margin:20px 0 0 0;width:100%;display:flex;justify-content:center;padding-bottom:20px;}
+        
+        footer{background-color:var(--primary-light);color:var(--primary-dark);padding:70px 0 30px;margin-top:auto;transition:background-color 0.5s;}
+        body.dark-theme footer{background-color:var(--primary-dark);color:var(--primary-light);}
+        .footer-container{display:grid;grid-template-columns:repeat(4,1fr);gap:50px;text-align:left;}
+        .footer-section{display:flex;flex-direction:column;align-items:flex-start;}
+        .footer-section h3{color:var(--primary-dark);font-size:24px;margin-bottom:25px;font-weight:700;transition:color 0.5s;width:100%;text-align:left;}
+        body.dark-theme .footer-section h3{color:var(--primary-light);}
+        .footer-section h4{color:var(--primary-dark);font-size:18px;margin-bottom:20px;font-weight:600;position:relative;padding-bottom:10px;transition:color 0.5s;width:100%;text-align:left;}
+        body.dark-theme .footer-section h4{color:var(--primary-light);}
+        .footer-section p{margin-bottom:20px;font-size:15px;line-height:1.8;font-weight:400;transition:color 0.5s;width:100%;text-align:left;}
+        body.dark-theme .footer-section p{color:var(--primary-light);}
+        .footer-section ul{list-style:none;width:100%;display:flex;flex-direction:column;align-items:flex-start;}
+        .footer-section ul li{margin-bottom:12px;width:100%;display:flex;justify-content:flex-start;}
+        .footer-section ul li a{color:var(--primary-dark);text-decoration:none;transition:all 0.3s ease;font-weight:500;display:flex;align-items:center;text-align:left;}
+        body.dark-theme .footer-section ul li a{color:var(--primary-light);}
+        .footer-section ul li a:hover{color:var(--primary-blue);padding-left:8px;font-weight:600;}
+        .footer-section ul li a i{margin-right:10px;font-size:14px;}
+        .contact-info{margin-top:15px;width:100%;display:flex;flex-direction:column;align-items:flex-start;}
+        .contact-info p{display:flex;align-items:flex-start;margin-bottom:15px;font-weight:500;text-align:left;flex-direction:row;width:100%;}
+        .contact-info i{color:var(--primary-dark);margin-right:10px;margin-bottom:0;font-size:18px;width:auto;text-align:left;transition:color 0.5s;}
+        body.dark-theme .contact-info i{color:var(--primary-light);}
+        .contact-info br{display:block;}
+        .newsletter-form{margin-top:25px;width:100%;display:flex;flex-direction:column;align-items:flex-start;}
+        .newsletter-form input{width:100%;max-width:100%;padding:14px 18px;background-color:#ffffff;border:2px solid var(--primary-blue);border-radius:8px;color:var(--primary-dark);margin-bottom:18px;font-weight:500;transition:all 0.3s ease;text-align:left;}
+        body.dark-theme .newsletter-form input{background-color:rgba(242,242,242,0.1);color:var(--primary-light);border-color:var(--primary-blue);}
+        .newsletter-form input:focus{outline:none;border-color:var(--primary-blue);background-color:var(--primary-light);}
+        body.dark-theme .newsletter-form input:focus{border-color:var(--primary-blue);background-color:rgba(242,242,242,0.2);}
+        .newsletter-form input::placeholder{color:var(--primary-dark);opacity:0.7;}
+        body.dark-theme .newsletter-form input::placeholder{color:var(--primary-light);opacity:0.7;}
+        .newsletter-form button{background-color:var(--primary-blue);color:#ffffff;border:none;padding:14px 30px;border-radius:8px;font-weight:600;cursor:pointer;transition:all 0.3s ease;width:100%;font-size:16px;letter-spacing:0.5px;}
+        body.dark-theme .newsletter-form button{background-color:var(--primary-blue);color:#ffffff;}
+        .newsletter-form button:hover{background-color:var(--primary-dark);color:#ffffff;transform:translateY(-3px);box-shadow:0 5px 15px rgba(28,28,27,0.2);}
+        body.dark-theme .newsletter-form button:hover{background-color:var(--primary-dark);color:#ffffff;}
+        
+        .social-links{margin-top:25px;width:100%;display:flex;flex-direction:column;align-items:flex-start;}
+        .social-icons{display:flex;gap:15px;margin-top:15px;justify-content:flex-start;}
+        .social-icons a{display:flex;align-items:center;justify-content:center;width:40px;height:40px;background-color:var(--primary-blue);color:#ffffff;border-radius:50%;font-size:18px;transition:all 0.3s ease;text-decoration:none;}
+        body.dark-theme .social-icons a{background-color:var(--primary-blue);color:#ffffff;}
+        .social-icons a:hover{background-color:var(--primary-dark);color:#ffffff;transform:translateY(-5px);}
+        body.dark-theme .social-icons a:hover{background-color:#ffffff;color:var(--primary-blue);}
+        
+        .footer-bottom{text-align:center;margin-top:60px;padding-top:25px;border-top:2px solid var(--primary-blue);color:var(--primary-dark);font-size:28px;font-weight:700;letter-spacing:2px;transition:color 0.5s,border-color 0.5s;width:100%;}
+        body.dark-theme .footer-bottom{color:var(--primary-light);border-top:2px solid var(--primary-blue);}
+        
+        .back-to-top{position:fixed;bottom:30px;right:30px;width:50px;height:50px;background-color:var(--primary-blue);color:#ffffff;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;z-index:99;opacity:0;visibility:hidden;transform:translateY(20px);transition:all 0.4s ease;box-shadow:0 4px 15px rgba(37,75,134,0.3);}
+        .back-to-top.visible{opacity:1;visibility:visible;transform:translateY(0);}
+        .back-to-top:hover{background-color:var(--primary-dark);color:#ffffff;transform:translateY(-5px);box-shadow:0 8px 20px rgba(28,28,27,0.4);}
+        body.dark-theme .back-to-top{background-color:var(--primary-blue);color:#ffffff;}
+        body.dark-theme .back-to-top:hover{background-color:var(--primary-dark);color:#ffffff;}
+        
+        @media (max-width:1100px){.footer-container{gap:40px;}}
+        @media (max-width:1024px){.desktop-nav{display:none;}.mobile-toggle{display:block;}.story-container,.mission-container{grid-template-columns:1fr;gap:40px;}.about-hero-content h1{font-size:2.8rem;}.team-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}.values-grid{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));}}
+        @media (max-width:992px){.footer-container{grid-template-columns:repeat(2,1fr);gap:50px;}.about-hero-content h1{font-size:2.5rem;}.mobile-nav-menu{width:250px;}}
+        @media (max-width:834px){.logo-container{flex-direction:row;align-items:center;gap:12px;}.logo-text{font-size:22px;}.desktop-nav{display:none;}.mobile-toggle{display:block;}.about-hero-content h1{font-size:2.2rem;}.about-hero-content p{font-size:1.1rem;}.section-padding{padding:60px 0;}.back-to-top{bottom:20px;right:20px;width:45px;height:45px;font-size:18px;}.mobile-nav-menu{width:220px;}}
+        @media (max-width:768px){.logo-text{font-size:20px;}.team-grid,.values-grid{grid-template-columns:1fr;}.story-stats{grid-template-columns:repeat(2,1fr);}.mobile-nav-menu{width:200px;}}
+        @media (max-width:480px){.about-hero-content h1{font-size:1.8rem;}.footer-bottom{font-size:24px;}.logo-container{flex-direction:row;gap:10px;}.logo-icon{width:45px;height:45px;}.logo-text{font-size:18px;}.section-title h2{font-size:28px;}.story-stats{grid-template-columns:1fr;}.cta-content h2{font-size:2rem;}.cta-buttons{flex-direction:column;align-items:center;}.cta-btn-primary,.cta-btn-secondary{width:100%;max-width:300px;}.back-to-top{bottom:15px;right:15px;width:40px;height:40px;font-size:16px;}.mobile-nav-menu{width:180px;top:70px;}}
+        @media (max-width:360px){.about-hero-content h1{font-size:1.5rem;}.logo-text{font-size:16px;}.footer-section h3{font-size:22px;}.footer-section h4{font-size:16px;}.mobile-nav-menu{width:160px;top:70px;}}
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container nav-container">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <img src="Images/logo.jpeg" alt="Compass Real Estate Logo">
+                </div>
+                <div class="logo-text">Compass Housing</div>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+            
+            <ul class="nav-links desktop-nav" id="desktopNav">
+                <li class="dropdown">
+                    <a href="index.html">Home<i class="fas fa-chevron-down dropdown-arrow"></i></a>
+                    <ul class="dropdown-content">
+                        <li><a href="index.html">Home1</a></li>
+                        <li><a href="index2.html">Home2</a></li>
+                    </ul>
+                </li>
+                <li><a href="aboutus.html" class="active">About Us</a></li>
+                <li class="dropdown"><a href="service.html">Services <i class="fas fa-chevron-down dropdown-arrow"></i></a><ul class="dropdown-content"><li><a href="servicedetails.html">Service Details</a></li></ul></li>
+                <li class="dropdown"><a href="blog.html">Blog <i class="fas fa-chevron-down dropdown-arrow"></i></a><ul class="dropdown-content"><li><a href="blogdetails.html">Blog Details</a></li></ul></li>
+                <li><a href="contactus.html">Contact Us</a></li>
+                <li><a href="additionalpages.html">Additional Pages</a></li>
+                <li class="register-btn"><a href="register.html">Register</a></li>
+                <li class="theme-toggle-container">
+                    <label class="theme-toggle-label">
+                        <div class="theme-toggle-wrapper">
+                            <input type="checkbox" class="theme-toggle-checkbox" id="themeToggle">
+                            <span class="theme-toggle-slider"></span>
+                        </div>
+                        <span class="theme-toggle-text">Dark</span>
+                    </label>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+    
+    <div class="mobile-nav-menu" id="mobileNavMenu">
+        <ul class="nav-links">
+            <li class="dropdown">
+                <a href="index.html">Home <i class="fas fa-chevron-down dropdown-arrow"></i></a>
+                <ul class="dropdown-content">
+                    <li><a href="index.html">Home1</a></li>
+                    <li><a href="index2.html">Home2</a></li>
+                </ul>
+            </li>
+            <li><a href="aboutus.html" class="active">About Us</a></li>
+            <li class="dropdown"><a href="service.html">Services <i class="fas fa-chevron-down dropdown-arrow"></i></a><ul class="dropdown-content"><li><a href="servicedetails.html">Service Details</a></li></ul></li>
+            <li class="dropdown"><a href="blog.html">Blog <i class="fas fa-chevron-down dropdown-arrow"></i></a><ul class="dropdown-content"><li><a href="blogdetails.html">Blog Details</a></li></ul></li>
+            <li><a href="contactus.html">Contact Us</a></li>
+            <li><a href="additionalpages.html">Additional Pages</a></li>
+            <li class="mobile-register-btn"><a href="register.html">Register</a></li>
+            <li class="theme-toggle-container">
+                <label class="theme-toggle-label">
+                    <div class="theme-toggle-wrapper">
+                        <input type="checkbox" class="theme-toggle-checkbox" id="mobileThemeToggle">
+                        <span class="theme-toggle-slider"></span>
+                    </div>
+                    <span class="theme-toggle-text">Dark Mode</span>
+                </label>
+            </li>
+        </ul>
+    </div>
+    
+    <main>
+        <section class="about-hero section-padding">
+            <div class="about-hero-bg"></div>
+            <div class="container about-hero-content">
+                <h1>About <span>Compass Real Estate</span></h1>
+                <p>For over 25 years, we've been guiding clients to their perfect property with integrity, expertise, and personalized service.</p>
+            </div>
+        </section>
+
+        <section class="story-section section-padding">
+            <div class="container">
+                <div class="story-container">
+                    <div class="story-image">
+                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Compass Real Estate Office">
+                        <div class="years-badge">25+ Years</div>
+                    </div>
+                    <div class="story-content">
+                        <h2>Our Story</h2>
+                        <p>Founded in 1998, Compass Real Estate began with a simple mission: to help people find their perfect home through honest guidance and expert knowledge. What started as a small family business has grown into one of the region's most trusted real estate agencies.</p>
+                        <p>Over the years, we've adapted to changing markets while maintaining our commitment to personalized service. We believe that finding the right property is about more than just transactions—it's about helping people build their futures.</p>
+                        <p>Our team of experienced professionals combines local market knowledge with global real estate trends to provide exceptional service to buyers, sellers, and investors alike.</p>
+                        
+                        <div class="story-stats">
+                            <div class="story-stat">
+                                <span class="story-stat-number">25+</span>
+                                <span class="story-stat-label">Years Experience</span>
+                            </div>
+                            <div class="story-stat">
+                                <span class="story-stat-number">500+</span>
+                                <span class="story-stat-label">Properties Sold</span>
+                            </div>
+                            <div class="story-stat">
+                                <span class="story-stat-number">98%</span>
+                                <span class="story-stat-label">Client Satisfaction</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mission-vision section-padding">
+            <div class="container">
+                <div class="mission-container">
+                    <div class="mission-box">
+                        <div class="mission-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3>Our Mission</h3>
+                        <p>To provide exceptional real estate services by combining expert market knowledge with personalized attention, helping our clients make informed decisions for their property investments and finding homes that truly fit their lifestyles.</p>
+                        <p>We strive to build lasting relationships based on trust, transparency, and outstanding results.</p>
+                    </div>
+                    
+                    <div class="vision-box">
+                        <div class="vision-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3>Our Vision</h3>
+                        <p>To be the most trusted real estate partner in our region, recognized for our integrity, innovation, and commitment to community development. We envision a future where every property transaction is seamless, transparent, and rewarding.</p>
+                        <p>We aim to transform the real estate experience through technology, expertise, and genuine care for our clients' needs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="team-section section-padding">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Meet Our Team</h2>
+                    <p>Experienced professionals dedicated to your real estate success</p>
+                </div>
+                
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-image">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Michael Rodriguez">
+                        </div>
+                        <div class="team-content">
+                            <h3>Michael Rodriguez</h3>
+                            <span class="team-position">CEO & Founder</span>
+                            <p>With 25+ years in real estate, Michael founded Compass with a vision for client-centered service.</p>
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card">
+                        <div class="team-image">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w-1350&q=80" alt="Sarah Johnson">
+                        </div>
+                        <div class="team-content">
+                            <h3>Sarah Johnson</h3>
+                            <span class="team-position">Head of Sales</span>
+                            <p>Specializing in luxury properties with 15 years of experience in high-end real estate markets.</p>
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card">
+                        <div class="team-image">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="David Chen">
+                        </div>
+                        <div class="team-content">
+                            <h3>David Chen</h3>
+                            <span class="team-position">Property Manager</span>
+                            <p>Expert in property management with a focus on maximizing returns for investment properties.</p>
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="values-section section-padding">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Values</h2>
+                    <p>The principles that guide everything we do</p>
+                </div>
+                
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>Integrity</h3>
+                        <p>We believe in honest, transparent communication and ethical business practices in every transaction.</p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Client Focus</h3>
+                        <p>Your needs come first. We listen carefully and tailor our approach to your unique situation.</p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Expertise</h3>
+                        <p>Continuous learning and market research ensure we provide the most current and valuable advice.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section section-padding">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Ready to Find Your Perfect Property?</h2>
+                    <p>Contact our team of experts today for personalized guidance and exceptional service.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-section">
+                <h4>Company</h4>
+                <p>Finding your dream property is about vision and opportunity. Our real estate expertise makes it achievable for anyone with proper guidance.</p>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> 862 Fifth Avenue, 3rd Floor<br>New York, NY 10022</p>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>About Us</h4>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i>Home</a></li>
+                    <li><a href="aboutus.html"><i class="fas fa-chevron-right"></i>About us</a></li>
+                    <li><a href="service.html"><i class="fas fa-chevron-right"></i>Services</a></li>
+                    <li><a href="blog.html"><i class="fas fa-chevron-right"></i>Real Estate Blog</a></li>
+                    <li><a href="contactus.html"><i class="fas fa-chevron-right"></i>Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Client Reviews</h4>
+                <p>"Their market knowledge helped us find the perfect investment property. Highly recommended!"</p>
+                <p>- Sarah Johnson, Property Investor</p>
+                <p>"Professional, knowledgeable, and efficient. Found us our dream home within budget."</p>
+            </div>
+            <div class="footer-section">
+                <h4>Newsletter</h4>
+                <p>Subscribe and get exclusive market insights from our real estate company. Stay updated with property trends and investment opportunities.</p>
+                
+            </div>
+        </div>
+    </footer>
+    
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+    
+    <script>
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mobileNavOverlay = document.getElementById('mobileNavOverlay');
+        const mobileNavMenu = document.getElementById('mobileNavMenu');
+        const themeToggle = document.getElementById('themeToggle');
+        const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+        const backToTopBtn = document.getElementById('backToTop');
+        const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+        const currentTheme = localStorage.getItem('theme');
+        const themeToggleTexts = document.querySelectorAll('.theme-toggle-text');
+
+        function initializeTheme() {
+            if (currentTheme === 'dark' || (!currentTheme && prefersDarkScheme.matches)) {
+                document.body.classList.add('dark-theme');
+                themeToggle.checked = true;
+                mobileThemeToggle.checked = true;
+                updateThemeToggleText(true);
+            } else {
+                updateThemeToggleText(false);
+            }
+        }
+
+        function updateThemeToggleText(isDark) {
+            themeToggleTexts.forEach(text => {
+                text.textContent = isDark ? 'Light' : 'Dark';
+            });
+        }
+
+        function toggleMobileMenu() {
+            mobileNavOverlay.classList.toggle('active');
+            mobileNavMenu.classList.toggle('active');
+            document.body.classList.toggle('menu-open');
+            
+            const icon = mobileToggle.querySelector('i');
+            if (mobileNavMenu.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+                closeAllMobileDropdowns();
+            }
+        }
+
+        function closeMobileMenu() {
+            mobileNavOverlay.classList.remove('active');
+            mobileNavMenu.classList.remove('active');
+            document.body.classList.remove('menu-open');
+            mobileToggle.querySelector('i').classList.remove('fa-times');
+            mobileToggle.querySelector('i').classList.add('fa-bars');
+            closeAllMobileDropdowns();
+        }
+
+        function toggleTheme() {
+            const isDarkMode = this.checked || (this === themeToggle ? themeToggle.checked : mobileThemeToggle.checked);
+            
+            if (isDarkMode) {
+                document.body.classList.add('dark-theme');
+                localStorage.setItem('theme', 'dark');
+                updateThemeToggleText(true);
+                
+                themeToggle.checked = true;
+                mobileThemeToggle.checked = true;
+            } else {
+                document.body.classList.remove('dark-theme');
+                localStorage.setItem('theme', 'light');
+                updateThemeToggleText(false);
+                
+                themeToggle.checked = false;
+                mobileThemeToggle.checked = false;
+            }
+        }
+
+        function toggleBackToTop() {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        }
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        function handleDesktopDropdownHoverEnter() {
+            if (window.innerWidth > 1024) {
+                closeAllDesktopDropdowns();
+                this.classList.add('active');
+            }
+        }
+
+        function handleDesktopDropdownHoverLeave(e) {
+            if (window.innerWidth > 1024) {
+                const dropdown = this;
+                const relatedTarget = e.relatedTarget;
+                
+                if (!dropdown.contains(relatedTarget)) {
+                    setTimeout(() => {
+                        if (!dropdown.matches(':hover')) {
+                            dropdown.classList.remove('active');
+                        }
+                    }, 200);
+                }
+            }
+        }
+
+        function handleMobileDropdownClick(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            const dropdown = this.closest('.dropdown');
+            const isActive = dropdown.classList.contains('active');
+            
+            closeAllMobileDropdowns();
+            
+            if (!isActive) {
+                dropdown.classList.add('active');
+            }
+        }
+
+        function closeAllMobileDropdowns() {
+            document.querySelectorAll('.mobile-nav-menu .dropdown').forEach(dropdown => {
+                dropdown.classList.remove('active');
+            });
+        }
+
+        function closeAllDesktopDropdowns() {
+            document.querySelectorAll('.desktop-nav .dropdown').forEach(dropdown => {
+                dropdown.classList.remove('active');
+            });
+        }
+
+        function closeDropdownOnOptionClick(e) {
+            const target = e.target;
+            if (target.tagName === 'A' && target.closest('.dropdown-content')) {
+                const dropdown = target.closest('.dropdown');
+                if (dropdown) {
+                    dropdown.classList.remove('active');
+                }
+                
+                if (window.innerWidth <= 1024) {
+                    setTimeout(() => {
+                        closeMobileMenu();
+                    }, 300);
+                }
+            }
+        }
+
+        function handleNewsletterSubscribe() {
+            const emailInput = document.querySelector('.newsletter-form input');
+            const email = emailInput.value.trim();
+            const button = this;
+            
+            if (email && email.includes('@') && email.includes('.')) {
+                button.innerHTML = '<i class="fas fa-check"></i> Subscribed!';
+                button.style.backgroundColor = '#1C1C1B';
+                button.style.color = '#ffffff';
+                
+                setTimeout(() => {
+                    alert('Thank you for subscribing to Compass Realty insights! You will receive exclusive market updates and property listings.');
+                    emailInput.value = '';
+                    button.innerHTML = 'Subscribe Now';
+                    
+                    if (document.body.classList.contains('dark-theme')) {
+                        button.style.backgroundColor = '#254B86';
+                        button.style.color = '#ffffff';
+                    } else {
+                        button.style.backgroundColor = '#254B86';
+                        button.style.color = '#ffffff';
+                    }
+                }, 800);
+            } else {
+                emailInput.style.borderColor = '#ff4444';
+                emailInput.style.boxShadow = '0 0 0 3px rgba(255,68,68,0.2)';
+                setTimeout(() => {
+                    emailInput.style.borderColor = '';
+                    emailInput.style.boxShadow = '';
+                }, 1500);
+                alert('Please enter a valid email address to receive real estate insights.');
+                emailInput.focus();
+            }
+        }
+
+        function addFooterLinkEffects() {
+            document.querySelectorAll('.footer-section ul li a').forEach(link => {
+                link.addEventListener('mouseenter', function() {
+                    const icon = this.querySelector('i');
+                    if (icon) icon.style.transform = 'translateX(5px)';
+                });
+                link.addEventListener('mouseleave', function() {
+                    const icon = this.querySelector('i');
+                    if (icon) icon.style.transform = 'translateX(0)';
+                });
+            });
+        }
+
+        function handleEscapeKey(e) {
+            if (e.key === 'Escape') {
+                closeMobileMenu();
+                closeAllDesktopDropdowns();
+            }
+        }
+
+        function handleResize() {
+            if (window.innerWidth > 1024) {
+                closeMobileMenu();
+            }
+        }
+
+        function handleDocumentClick(e) {
+            if (window.innerWidth > 1024) {
+                const isDropdown = e.target.closest('.desktop-nav .dropdown');
+                if (!isDropdown) {
+                    closeAllDesktopDropdowns();
+                }
+            }
+        }
+
+        function addTeamCardEffects() {
+            document.querySelectorAll('.team-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    const img = this.querySelector('.team-image img');
+                    if (img) {
+                        img.style.transform = 'scale(1.1)';
+                        img.style.transition = 'transform 0.5s ease';
+                    }
+                });
+                card.addEventListener('mouseleave', function() {
+                    const img = this.querySelector('.team-image img');
+                    if (img) {
+                        img.style.transform = 'scale(1)';
+                    }
+                });
+            });
+        }
+
+        mobileToggle.addEventListener('click', toggleMobileMenu);
+        mobileNavOverlay.addEventListener('click', closeMobileMenu);
+        themeToggle.addEventListener('change', toggleTheme);
+        mobileThemeToggle.addEventListener('change', toggleTheme);
+        backToTopBtn.addEventListener('click', scrollToTop);
+        window.addEventListener('scroll', toggleBackToTop);
+        window.addEventListener('resize', handleResize);
+        document.addEventListener('keydown', handleEscapeKey);
+        document.addEventListener('click', closeDropdownOnOptionClick);
+        
+        document.querySelectorAll('.desktop-nav .dropdown').forEach(dropdown => {
+            dropdown.addEventListener('mouseenter', handleDesktopDropdownHoverEnter);
+            dropdown.addEventListener('mouseleave', handleDesktopDropdownHoverLeave);
+        });
+        
+        document.querySelectorAll('.mobile-nav-menu .dropdown > a').forEach(dropdownLink => {
+            dropdownLink.addEventListener('click', handleMobileDropdownClick);
+        });
+        
+        document.querySelectorAll('.mobile-nav-menu a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (!this.closest('.dropdown') || !this.closest('.dropdown > a')) {
+                    setTimeout(closeMobileMenu, 300);
+                }
+            });
+        });
+
+        document.addEventListener('click', handleDocumentClick);
+
+        const newsletterBtn = document.querySelector('.newsletter-form button');
+        if (newsletterBtn) {
+            newsletterBtn.addEventListener('click', handleNewsletterSubscribe);
+        }
+
+        initializeTheme();
+        addFooterLinkEffects();
+        addTeamCardEffects();
+        toggleBackToTop();
+        
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            if (link.href === window.location.href) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
